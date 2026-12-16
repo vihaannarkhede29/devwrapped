@@ -24,7 +24,7 @@
 npx devwrapped
 ```
 
-One command, no sign-up, no API keys. It reads your git history, Claude Code and Cursor data, then opens a short story in your browser, with a soundtrack. At the end you get a share card for X, LinkedIn or your team chat.
+One command, no sign-up, no API keys. It reads your git history, Claude Code and Cursor data, then opens a short story in your browser, with a soundtrack. At the end you can share it to Instagram, LinkedIn, X or WhatsApp in one tap.
 
 Needs Node 22.13 or newer. Built for macOS, Linux and Windows (tested on macOS so far).
 
@@ -42,7 +42,7 @@ Needs Node 22.13 or newer. Built for macOS, Linux and Windows (tested on macOS s
 | **Hours** | The hour of the day you code most |
 | **Manners** | How often you said please, and how often you told the AI it was wrong |
 | **Personality** | One of nine coding personalities, like *The 3AM Shipper* or *The Conductor* |
-| **Share card** | A 1200×1200 image of your totals, ready to post |
+| **Share** | One-tap sharing to Instagram (a 9:16 story image), LinkedIn, X and WhatsApp. On a computer the image is copied so you can paste it into your post. On a phone it goes through the share sheet |
 
 <p align="center">
   <img src="docs/img/lines.jpg" width="24%" alt="Lines slide">
