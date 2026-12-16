@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your year in code · devwrapped</title>
-<meta name="description" content="Your year in code as a Wrapped-style story: commits, AI usage and your coding personality. Runs locally with npx devwrapped.">
+<meta name="description" content="Your year in code as a Wrapped-style story: commits, AI usage and your coding personality. Runs locally with npx devwrapped-cli.">
 <meta property="og:title" content="devwrapped: your year in code">
 <meta property="og:description" content="Commits, AI usage and your coding personality as a Wrapped-style story. Runs locally, nothing uploaded.">
 <meta name="theme-color" content="#0e0e0e">
@@ -272,7 +272,7 @@
   <div class="hint">tap → next · hold = pause · m = mute</div>
   <div class="toast" role="status"></div>
   <div class="gate">
-    <p class="cmd">$ npx devwrapped</p>
+    <p class="cmd">$ npx devwrapped-cli</p>
     <p class="scan"><span style="color:var(--lime)">✓</span> your year is ready</p>
     <div class="grow"></div>
     <h1 class="g-title">Your <em class="gy"></em><br>in code.</h1>
@@ -340,7 +340,7 @@ const scan = [
   "0 bytes uploaded",
 ].filter(Boolean);
 add("intro", `
-  <p class="cmd typed" data-text="$ npx devwrapped"></p>
+  <p class="cmd typed" data-text="$ npx devwrapped-cli"></p>
   ${scan.map((s, k) => `<p class="scan up" style="--d:${10 + k * 2}"><span class="acc">✓</span> ${s}</p>`).join("")}
   <div class="grow"></div>
   <h1 class="year">${D.year}</h1>
@@ -560,7 +560,7 @@ document.querySelector(".yr").textContent = META.demo ? `${D.year} · sample` : 
 document.querySelector(".gy").textContent = D.year;
 if (META.demo) {
   document.querySelector(".gate .scan").innerHTML = `<span style="color:var(--lime)">✓</span> demo with sample data`;
-  document.querySelector(".gate .note").innerHTML = "Made-up numbers. Run <b>npx devwrapped</b> to see yours.<br>The music is generated live in your browser.";
+  document.querySelector(".gate .note").innerHTML = "Made-up numbers. Run <b>npx devwrapped-cli</b> to see yours.<br>The music is generated live in your browser.";
 }
 // big numbers shrink with their length, in % of the frame width
 const SIZES = [40, 40, 38, 33, 28, 24, 21, 18.5, 16, 14];
@@ -980,7 +980,7 @@ function paint(cv) {
     const off = new Date(D.year, 0, 1).getDay(), cols = Math.ceil((cal.length + off) / 7);
     const cg = 4, cs = (inner - cg * (cols - 1)) / cols;
     if (story) cy += 20;
-    if (cy + 7 * (cs + cg) < bottom - 44) {
+    if (cy + 7 * (cs + cg) < bottom - 90) { // stays clear of the two footer lines
       const nz = cal.filter(Boolean).sort((a, b) => a - b), q = p => nz[Math.floor(p * (nz.length - 1))];
       const A = [.1, .34, .56, .78, 1];
       cal.forEach((n, i) => {
@@ -991,19 +991,11 @@ function paint(cv) {
     }
   }
 
-  // footer
+  // footer: the command, with the repo link under it (side by side they collide)
   x.font = F(800, 36, mono); x.fillStyle = "#c6ff3d";
-  const repo = META.repo ? META.repo.replace(/^https?:\/\//, "") : "made locally · nothing uploaded";
-  if (story) { // too narrow for one line: stack them
-    x.fillText("$ npx devwrapped", M, bottom - 40);
-    x.font = F(600, 28, mono); x.fillStyle = "rgba(244,241,234,.5)";
-    x.fillText(repo, M, bottom + 6);
-  } else {
-    x.fillText("$ npx devwrapped", M, bottom + 6);
-    x.font = F(600, 26, mono); x.fillStyle = "rgba(244,241,234,.5)"; x.textAlign = "right";
-    x.fillText(repo, W - M, bottom + 4);
-    x.textAlign = "left";
-  }
+  x.fillText("$ npx devwrapped-cli", M, bottom - 40);
+  x.font = F(600, 28, mono); x.fillStyle = "rgba(244,241,234,.5)";
+  x.fillText(META.repo ? META.repo.replace(/^https?:\/\//, "") : "made locally · nothing uploaded", M, bottom + 6);
 }
 
 function postText() {
@@ -1014,8 +1006,8 @@ function postText() {
   if (D.peakHour != null) bits.push(`peak hour ${hourLabel(D.peakHour)}`);
   const link = META.repo ? `\n${META.repo}` : "";
   // the public demo shows made-up numbers, so a post from it talks about the tool instead
-  if (META.demo) return `Found a Wrapped for developers: your year of commits, AI usage and your coding personality as a story. Runs locally, nothing uploaded.\n\nnpx devwrapped${link}`;
-  return `My ${D.year} in code: ${bits.join(", ")}.\nI'm "${P.name}".\n\nGet yours (runs locally, nothing uploaded): npx devwrapped${link}`;
+  if (META.demo) return `Found a Wrapped for developers: your year of commits, AI usage and your coding personality as a story. Runs locally, nothing uploaded.\n\nnpx devwrapped-cli${link}`;
+  return `My ${D.year} in code: ${bits.join(", ")}.\nI'm "${P.name}".\n\nGet yours (runs locally, nothing uploaded): npx devwrapped-cli${link}`;
 }
 
 // ---------- sharing ----------

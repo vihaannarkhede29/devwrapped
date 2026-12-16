@@ -1,5 +1,5 @@
 {
-  "name": "devwrapped",
+  "name": "devwrapped-cli",
   "version": "0.1.0",
   "description": "Your year in code as a Wrapped-style story: git commits, Claude Code and Cursor usage, and your coding personality. Reads local files only; nothing leaves your machine.",
   "type": "module",

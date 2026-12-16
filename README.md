@@ -21,14 +21,14 @@
 ## Run it
 
 ```bash
-npx devwrapped
+npx devwrapped-cli
 ```
 
 One command, no sign-up, no API keys. It reads your git history, Claude Code and Cursor data, then opens a short story in your browser, with a soundtrack. At the end you can share it to Instagram, LinkedIn, X or WhatsApp in one tap.
 
 Needs Node 22.13 or newer. Built for macOS, Linux and Windows (tested on macOS so far).
 
-> Not on npm yet where you are? Run it straight from GitHub: `npx github:vihaannarkhede29/devwrapped`
+> Or run it straight from GitHub: `npx github:vihaannarkhede29/devwrapped`
 
 ## What's in your Wrapped
 
@@ -90,7 +90,7 @@ Missing a tool? That slide is skipped.
 By default Claude Code deletes session files after 30 days, so a December run would only see December. Two fixes:
 
 ```bash
-npx devwrapped --keep
+npx devwrapped-cli --keep
 ```
 
 `--keep` asks before changing anything. If you say yes, it sets `cleanupPeriodDays` to 400 in `~/.claude/settings.json` (after making a backup), and saves a numbers-only summary of each session to `~/.devwrapped` so next year's Wrapped has the whole year.
