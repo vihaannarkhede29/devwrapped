@@ -480,14 +480,16 @@ if (D.peakHour != null) {
 if (youMsgs >= 10) {
   const verdict = polite > pushback * 1.5 ? "Ever the diplomat." : pushback > polite * 1.5 ? "You keep your AI honest." : "Firm but fair.";
   const [fp, fn] = polite + pushback ? [polite, pushback] : [1, 1];
+  // each number gets less than half the width, so size both to the longer one
+  const vsMax = Math.min(24, 72 / Math.max(fmt(polite).length, fmt(pushback).length));
   add("manners", `
     <p class="cmd up">// manners.log</p>
     <p class="kicker up" style="--d:1">Your manners report</p>
     <div class="grow"></div>
     <div class="vs up" style="--d:2">
-      <div class="side"><div class="big" data-max="26">${num(polite)}</div><div class="word">please</div><p>messages with please or thanks</p></div>
+      <div class="side"><div class="big" data-max="${vsMax}">${num(polite)}</div><div class="word">please</div><p>messages with please or thanks</p></div>
       <div class="vsx">vs</div>
-      <div class="side"><div class="big" data-max="26">${num(pushback)}</div><div class="word">no.</div><p>"no", "wrong" or "still broken"</p></div>
+      <div class="side"><div class="big" data-max="${vsMax}">${num(pushback)}</div><div class="word">no.</div><p>"no", "wrong" or "still broken"</p></div>
     </div>
     <div class="tug up" style="--d:3"><b style="--f:${fp}"></b><b style="--f:${fn}"></b></div>
     <div class="grow"></div>

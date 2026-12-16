@@ -22,8 +22,11 @@ export function cursor({ year }) {
   const file = dbPath();
   if (!existsSync(file)) return null;
   const s = newStats();
-  const db = new DatabaseSync(file, { readOnly: true });
+  let db;
   try {
+    db = new DatabaseSync(file, { readOnly: true });
+    // Cursor only adds this table once it's been used
+    if (!db.prepare("select 1 from sqlite_master where name = 'cursorDiskKV'").get()) return null;
     for (const { value } of db.prepare("select value from cursorDiskKV where key like 'composerData:%'").iterate()) {
       let d; try { d = JSON.parse(value); } catch { continue; }
       if (!d?.composerId || !inYear(d.createdAt, year)) continue;
@@ -38,8 +41,12 @@ export function cursor({ year }) {
       if (d.type === 1) { s.userMsgs++; addText(s, d.text); addTime(s, d.createdAt); }
       else if (d.type === 2) s.aiMsgs++;
     }
+  } catch (e) {
+    // Busy or damaged: carry on with everything else
+    console.warn(`Left out Cursor: couldn't read its chats (${e.message}).`);
+    return null;
   } finally {
-    db.close();
+    db?.close();
   }
   return s;
 }

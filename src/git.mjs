@@ -15,7 +15,7 @@ export const AI_SIGNS = {
 
 // Lockfiles and minified files would swamp "lines written".
 const NOISE = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|Cargo\.lock|poetry\.lock|Gemfile\.lock|composer\.lock|go\.sum)$|\.min\.(js|css)$/;
-const SKIP_DIRS = new Set(["node_modules", "Library", "Applications", "Movies", "Music",
+const SKIP_DIRS = new Set(["node_modules", "Library", "AppData", "Applications", "Movies", "Music",
   "Pictures", "Public", "vendor", "dist", "build", "target"]);
 
 function git(args, cwd) {
@@ -72,7 +72,9 @@ export function gitStats({ year, roots, extra, skip }) {
   const seen = new Set(); // the same commit can live in several clones
 
   for (const repo of repos) {
-    const out = git(["log", "--all", "--no-merges", `--since=${year}-01-01`, `--until=${year + 1}-01-01`,
+    // Without a time, git reads a date as "that day, at the current time"
+    const out = git(["log", "--all", "--no-merges",
+      `--since=${year}-01-01T00:00:00`, `--until=${year}-12-31T23:59:59`,
       "--format=%x1e%H%x1f%ae%x1f%aI%x1f%B%x1d", "--numstat"], repo);
     let touched = false;
     for (const rec of out.split("\x1e")) {
