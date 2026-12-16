@@ -1,0 +1,42 @@
+{
+  "name": "devwrapped",
+  "version": "0.1.0",
+  "description": "Your year in code as a Wrapped-style story: git commits, Claude Code and Cursor usage, and your coding personality. Reads local files only; nothing leaves your machine.",
+  "type": "module",
+  "bin": {
+    "devwrapped": "bin/devwrapped.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "start": "node bin/devwrapped.mjs",
+    "demo": "node bin/devwrapped.mjs --demo",
+    "build:demo": "node bin/devwrapped.mjs --demo --no-open --out docs/index.html"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [
+    "wrapped",
+    "year-in-review",
+    "developer-tools",
+    "git",
+    "claude-code",
+    "cursor",
+    "ai",
+    "cli",
+    "stats"
+  ],
+  "author": "vihaannarkhede29 (https://github.com/vihaannarkhede29)",
+  "homepage": "https://vihaannarkhede29.github.io/devwrapped/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vihaannarkhede29/devwrapped.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vihaannarkhede29/devwrapped/issues"
+  },
+  "license": "MIT"
+}
