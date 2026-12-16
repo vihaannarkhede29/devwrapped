@@ -79,11 +79,13 @@ It reads:
 
 | Source | Where | What it takes |
 |---|---|---|
-| Git | Repos under your home folder (or `--repos`) | Your own commits: dates, line counts, `Co-Authored-By` trailers |
+| Git | Repos in your home folder, plus projects you've opened in Claude Code, Cursor or VS Code (or only `--repos`) | Your own commits: dates, line counts, `Co-Authored-By` trailers |
 | Claude Code | `~/.claude/projects/**/*.jsonl` | Session times, message counts, token usage, model names |
 | Cursor | Cursor's local `state.vscdb` | Chat times, message counts, lines changed |
 
 Missing a tool? That slide is skipped.
+
+**No surprise permission pop-ups on a Mac.** macOS asks before any app opens Desktop, Documents or Downloads, so devwrapped never searches those folders. It learns where your projects are from Claude Code and editor history instead. If some of them live in those folders, it tells you which ones and asks first. Say no and it doesn't touch them.
 
 ## Claude Code only keeps 30 days
 
@@ -103,7 +105,8 @@ Git is the fallback for everything older: commits with AI trailers never expire.
 --keep           Stop Claude Code deleting sessions after 30 days, and archive session totals
 --text           Print a plain text report instead of opening the slideshow
 --year <year>    Default: this year
---repos <folder> Where to look for git repos (default: your home folder; repeatable)
+--repos <folder> Only look for git repos here (repeatable)
+--yes            Answer yes to every question
 --out <file>     Where to write the slideshow
 --no-open        Write the slideshow without opening it
 --demo           Made-up sample data, to see what it looks like

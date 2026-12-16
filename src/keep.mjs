@@ -7,10 +7,15 @@ import { createInterface } from "node:readline/promises";
 
 export const KEEP_DAYS = 400;
 
-async function confirm(question) {
+// Asks a yes/no question. Just pressing Enter gives `fallback`. If input ends
+// with no answer (Ctrl+D), that's a no, rather than quitting mid-run.
+export async function confirm(question, { fallback = false } = {}) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const closed = new Promise(r => rl.once("close", () => r(null)));
   try {
-    return /^y(es)?$/i.test((await rl.question(question)).trim());
+    const a = await Promise.race([rl.question(question).catch(() => null), closed]);
+    if (a == null) return false;
+    return a.trim() ? /^y(es)?$/i.test(a.trim()) : fallback;
   } finally {
     rl.close();
   }

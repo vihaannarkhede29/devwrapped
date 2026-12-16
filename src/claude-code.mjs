@@ -41,6 +41,10 @@ function typedText(m) {
   return t;
 }
 
+// Folders the sessions ran in, so git can find those projects without
+// searching (see projects.mjs). Kept in memory only, never saved.
+export const projectDirs = new Set();
+
 // Map of sessionId -> stats, from the transcripts still on disk.
 export function readLive(dir = claudeDir()) {
   const sessions = new Map();
@@ -54,6 +58,7 @@ export function readLive(dir = claudeDir()) {
       if (!line) continue;
       let d;
       try { d = JSON.parse(line); } catch { continue; }
+      if (typeof d.cwd === "string") projectDirs.add(d.cwd);
       const m = d.message;
       if (!d.sessionId || !d.timestamp || !m) continue;
 

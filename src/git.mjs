@@ -2,8 +2,8 @@
 // (for example "Co-Authored-By: Claude"). That makes git the one source that
 // covers the whole year even after Claude Code has deleted its own logs.
 import { execFileSync } from "node:child_process";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, realpathSync } from "node:fs";
+import { join, sep } from "node:path";
 import { localDay } from "./stats.mjs";
 
 export const AI_SIGNS = {
@@ -27,9 +27,12 @@ function git(args, cwd) {
   }
 }
 
-export function findRepos(roots, depth = 4) {
+// Walks `roots` looking for repos. `skip(dir)` keeps it out of folders it
+// mustn't open (on a Mac: Desktop, Documents, Downloads; see projects.mjs).
+export function findRepos(roots, { skip = () => false, depth = 4 } = {}) {
   const found = [];
   const walk = (dir, left) => {
+    if (skip(dir)) return;
     let entries;
     try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
     if (entries.some(e => e.name === ".git")) return void found.push(dir);
@@ -43,8 +46,22 @@ export function findRepos(roots, depth = 4) {
   return found;
 }
 
-export function gitStats({ year, roots }) {
-  const repos = findRepos(roots);
+// All repos: the ones found by walking, plus the repo each folder in `extra`
+// belongs to (folders known from Claude Code and editor history).
+export function allRepos({ roots, extra = [], skip }) {
+  const real = p => { try { return realpathSync(p); } catch { return p; } };
+  const repos = new Set(findRepos(roots, { skip }).map(real));
+  const inRepo = dir => [...repos].some(r => dir === r || dir.startsWith(r + sep));
+  for (const dir of extra) {
+    if (inRepo(dir)) continue; // already counted, no need to ask git
+    const top = git(["rev-parse", "--show-toplevel"], dir).trim();
+    if (top) repos.add(real(top));
+  }
+  return [...repos];
+}
+
+export function gitStats({ year, roots, extra, skip }) {
+  const repos = allRepos({ roots, extra, skip });
   const emails = new Set();
   const addEmail = e => e.trim() && emails.add(e.trim().toLowerCase());
   addEmail(git(["config", "--global", "user.email"]));
