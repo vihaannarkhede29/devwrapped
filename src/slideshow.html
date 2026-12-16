@@ -1012,6 +1012,28 @@ function postText() {
   return `My ${D.year} in code: ${bits.join(", ")}.\nI'm "${P.name}".\n\nGet yours (runs locally, nothing uploaded): npx devwrapped-cli${link}`;
 }
 
+// LinkedIn cuts posts off after a few lines, so this one opens with the most
+// surprising number, then lists the rest.
+function linkedinText() {
+  const get = `npx devwrapped-cli${META.repo ? `\n${META.repo}` : ""}\n\n#DevWrapped #SoftwareEngineering #OpenSource`;
+  if (META.demo) return `Developers get a year in review now too.\n\ndevwrapped turns your year of coding into a story:\n\n→ Your commits, lines and longest streak\n→ How much of your work AI co-signed\n→ The hour you code the most\n→ Your coding personality\n\nIt's free, open source, and runs on your own computer. Nothing is uploaded.\n\n${get}`;
+
+  let hook = `I looked back at my ${D.year} in code.`, used = "";
+  if (aiPct >= 20) [hook, used] = [`AI co-signed ${aiPct}% of my commits in ${D.year}.`, "ai"];
+  else if (youMsgs >= 500) [hook, used] = [`I sent ${fmt(youMsgs)} messages to AI coding tools in ${D.year}.`, "msgs"];
+  else if (g?.commits >= 100) [hook, used] = [`I made ${fmt(g.commits)} commits in ${D.year}.`, "commits"];
+
+  const rows = [
+    g && used !== "commits" && `${plural(g.commits, "commit")} across ${plural(g.reposTouched, "repo")}`,
+    g?.added && `${plural(g.added, "line")} of code added`,
+    youMsgs && used !== "msgs" && `${plural(youMsgs, "message")} to AI coding tools`,
+    aiPct && used !== "ai" && `${aiPct}% of commits co-signed by AI`,
+    D.streak >= 3 && `Longest streak: ${D.streak} days`,
+    D.peakHour != null && `Most active hour: ${hourLabel(D.peakHour)}`,
+  ].filter(Boolean).map(r => `→ ${r}`).join("\n");
+  return `${hook}\n\n${rows ? `${used ? "The rest of my year" : "Here's what I found"}:\n\n${rows}\n\n` : ""}My coding personality: ${P.name}\n“${P.line}”\n\nWhat's yours? It's free, open source, and nothing leaves your computer:\n\n${get}`;
+}
+
 // ---------- sharing ----------
 // Both images are made as soon as the share slide opens, so a tap can hand them
 // to the share sheet straight away (phones refuse if you make them wait).
@@ -1047,7 +1069,7 @@ const COMPOSE = {
 
 // Runs straight from the click, with no waiting before the share sheet opens.
 function shareTo(to) {
-  const text = postText();
+  const text = to === "linkedin" ? linkedinText() : postText();
   const file = ready[to === "instagram" ? "story" : "card"];
   const sheet = file && navigator.canShare?.({ files: [file] });
 

@@ -1,6 +1,6 @@
 {
   "name": "devwrapped-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Your year in code as a Wrapped-style story: git commits, Claude Code and Cursor usage, and your coding personality. Reads local files only; nothing leaves your machine.",
   "type": "module",
   "bin": {
