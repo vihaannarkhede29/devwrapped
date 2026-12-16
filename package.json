@@ -1,6 +1,6 @@
 {
   "name": "devwrapped-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Your year in code as a Wrapped-style story: git commits, Claude Code and Cursor usage, and your coding personality. Reads local files only; nothing leaves your machine.",
   "type": "module",
   "bin": {
@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "start": "node bin/devwrapped.mjs",
+    "test": "node --test test/devwrapped.test.mjs",
     "demo": "node bin/devwrapped.mjs --demo",
     "build:demo": "node bin/devwrapped.mjs --demo --no-open --out docs/index.html"
   },

@@ -26,7 +26,7 @@ npx devwrapped-cli
 
 One command, no sign-up, no API keys. It reads your git history, Claude Code and Cursor data, then opens a short story in your browser, with a soundtrack. At the end you can share it to Instagram, LinkedIn, X or WhatsApp in one tap.
 
-Needs Node 22.13 or newer. Built for macOS, Linux and Windows (tested on macOS so far).
+Needs Node 22.13 or newer. Works on macOS, Linux and Windows, and every change is [tested on all three](https://github.com/vihaannarkhede29/devwrapped/actions/workflows/test.yml).
 
 > Or run it straight from GitHub: `npx github:vihaannarkhede29/devwrapped`
 
@@ -124,7 +124,7 @@ Ideas that would make this better:
 - More personalities
 - More slides (your most-edited language? your biggest refactor?)
 
-No dependencies and no build step. Clone it and run `node bin/devwrapped.mjs`.
+No dependencies and no build step. Clone it and run `node bin/devwrapped.mjs`. `npm test` runs the real command on a made-up home folder, so it never reads yours.
 
 ## License
 

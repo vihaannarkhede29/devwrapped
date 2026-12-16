@@ -1,0 +1,38 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        node: ["22.13", "24"] # the oldest supported, and the current one
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      # Install the package the way npx does, then run it
+      - name: Install and run the package
+        run: |
+          npm pack
+          mkdir ../try && cd ../try
+          npm init -y > /dev/null
+          npm install ../"${GITHUB_REPOSITORY#*/}"/devwrapped-cli-*.tgz
+          npx devwrapped --text
+          npx devwrapped --no-open --out page.html
+          grep -q '"personality"' page.html
